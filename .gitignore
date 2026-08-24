@@ -1,0 +1,13 @@
+# Local agent / editor tooling — not part of the site
+.mcp.json
+.claude/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Env files, at any depth
+.env
+.env.*
+!.env.example

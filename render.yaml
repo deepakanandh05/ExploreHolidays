@@ -1,0 +1,20 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+#
+# This is a Vite SPA, so it deploys as a Static Site, not a Web Service.
+# Two settings matter more than the rest:
+#
+#   rootDir  — package.json lives in project/, not the repo root.
+#   routes   — react-router handles /about, /packages/... in the browser. Without
+#              the rewrite, loading or refreshing one of those URLs directly asks
+#              Render for a file that does not exist and returns 404.
+services:
+  - type: web
+    name: explorekey-holidays
+    runtime: static
+    rootDir: project
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
