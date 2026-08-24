@@ -43,8 +43,11 @@ export const site = {
   ],
 
   socials: [
+    // Facebook and YouTube are still generic homepage links — they go to the
+    // platform, not to ExploreKey. Swap in the real profile URLs when you
+    // have them, or drop the entries so the icons stop showing.
     { label: 'Facebook', href: 'https://facebook.com' },
-    { label: 'Instagram', href: 'https://instagram.com' },
+    { label: 'Instagram', href: 'https://www.instagram.com/explorekey_holidays' },
     { label: 'YouTube', href: 'https://youtube.com' },
   ],
 };
