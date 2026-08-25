@@ -1,61 +1,48 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import LogoMark from './LogoMark';
 import { cn } from '../../lib/cn';
+import { site } from '../../data/site';
 
 type Props = {
-  /** Set on dark surfaces (footer, overlay nav) so the wordmark flips. */
+  /** Set on dark surfaces (footer, overlay nav) so the mark gets its disc. */
   inverted?: boolean;
   className?: string;
 };
 
 /**
- * The full ExploreKey lockup: black tile mark + wordmark.
+ * The Greentree lockup — the logo artwork on its own.
  *
- * Drawn entirely in SVG/CSS rather than loaded as a bitmap, so it stays sharp
- * on retina, scales with the header, and never flashes a broken image.
+ * The badge already contains the wordmark ("Greentree / HOLIDAYS") and the
+ * strapline, so there is no separate type beside it; setting the name twice
+ * made the header read as a duplicate.
  *
- * Colour rules:
- *   "EXPLORE"  ink on light, white on dark
- *   "KEY"      gold — deeper ramp on light so it doesn't wash out on white
- *   "HOLIDAYS" muted, letterspaced, always the quiet half of the lockup
+ * The artwork is deep forest green with a transparent ground, which is exactly
+ * right on the pale surfaces and invisible on the dark ones. On dark it sits
+ * on a white disc instead of being recoloured — the badge is a full colour
+ * illustration, so a knocked-out mono version would lose the scene.
  */
 const Logo: React.FC<Props> = ({ inverted, className }) => (
   <Link
     to="/"
-    aria-label="ExploreKey Holidays — home"
-    className={cn('group flex shrink-0 items-center gap-3', className)}
+    aria-label={`${site.name} — home`}
+    className={cn('group flex shrink-0 items-center', className)}
   >
-    <LogoMark
-      decorative
-      className="h-12 w-12 shrink-0 rounded-md shadow-sm transition-transform duration-300 group-hover:scale-105"
-    />
-
-    <span className="leading-none">
-      <span
+    <span
+      className={cn(
+        'block transition-transform duration-300 group-hover:scale-[1.04]',
+        inverted && 'rounded-full bg-white p-1.5 shadow-card'
+      )}
+    >
+      <img
+        src="/greentree-logo.png"
+        alt={site.name}
+        width={512}
+        height={512}
         className={cn(
-          'block font-display text-[22px] font-extrabold uppercase tracking-tight',
-          inverted ? 'text-white' : 'text-ink'
+          'object-contain',
+          inverted ? 'h-[104px] w-[104px]' : 'h-[58px] w-[58px] sm:h-[66px] sm:w-[66px]'
         )}
-      >
-        Explore
-        <span
-          className={
-            inverted ? 'text-gradient-gold' : 'text-gradient-gold-deep'
-          }
-        >
-          Key
-        </span>
-      </span>
-
-      <span
-        className={cn(
-          'mt-1.5 block text-[10px] font-bold uppercase tracking-[0.34em]',
-          inverted ? 'text-white/55' : 'text-muted'
-        )}
-      >
-        Holidays
-      </span>
+      />
     </span>
   </Link>
 );

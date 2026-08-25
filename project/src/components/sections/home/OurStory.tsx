@@ -42,7 +42,7 @@ const OurStory: React.FC = () => (
 
         <div className="mt-7 space-y-5 text-[15px] leading-relaxed text-slate">
           <p>
-            Explorekey Holidays began in {site.established} with a stubborn
+            {site.name} began in {site.established} with a stubborn
             opinion — that a good trip is measured by what you leave out, not
             what you cram in. Six stops in a day is a logistics exercise. Two is
             a holiday.

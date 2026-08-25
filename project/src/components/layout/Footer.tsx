@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   MapPin,
   Phone,
-  Mail,
   Clock,
   Facebook,
   Instagram,
@@ -11,7 +10,7 @@ import {
   ArrowRight,
   Check,
 } from 'lucide-react';
-import { footerLinks, mapEmbed, site } from '../../data/site';
+import { footerLinks, mapEmbed, mapLink, site } from '../../data/site';
 import Container from '../ui/Container';
 import Logo from './Logo';
 
@@ -137,15 +136,6 @@ const Footer: React.FC = () => {
                   {site.phoneAltLabel}
                 </span>
               </p>
-              <p className="flex items-center gap-3">
-                <Mail size={15} className="shrink-0 text-white/40" />
-                <a
-                  href={`mailto:${site.email}`}
-                  className="break-all transition-colors hover:text-white"
-                >
-                  {site.email}
-                </a>
-              </p>
             </div>
 
             <div className="mt-7 flex gap-3">
@@ -170,46 +160,48 @@ const Footer: React.FC = () => {
             <LinkColumn title="Company" links={footerLinks.company} />
           </div>
 
-          {/* Both branches */}
+          {/* Office */}
           <div className="lg:col-span-4">
             <h4 className="text-[11px] font-medium uppercase tracking-eyebrow text-terracotta">
-              Our branches
+              Our office
             </h4>
 
-            <div className="mt-5 space-y-6">
-              {site.branches.map((branch) => (
-                <div key={branch.name}>
-                  <p className="text-[13px] font-medium text-white">
-                    {branch.name}
-                  </p>
-                  <p className="mt-1.5 flex items-start gap-3 text-[13px] leading-relaxed text-white/60">
-                    <MapPin size={14} className="mt-0.5 shrink-0 text-white/35" />
-                    <span>
-                      {branch.lines.map((line) => (
-                        <React.Fragment key={line}>
-                          {line}
-                          <br />
-                        </React.Fragment>
-                      ))}
-                    </span>
-                  </p>
-                  <p className="mt-1.5 flex items-center gap-3 text-[12px] text-white/45">
-                    <Clock size={13} className="shrink-0 text-white/30" />
-                    {branch.hours}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-5">
+              <p className="flex items-start gap-3 text-[13px] leading-relaxed text-white/60">
+                <MapPin size={14} className="mt-0.5 shrink-0 text-white/35" />
+                <span>
+                  {site.office.lines.map((line) => (
+                    <React.Fragment key={line}>
+                      {line}
+                      <br />
+                    </React.Fragment>
+                  ))}
+                </span>
+              </p>
+              <p className="mt-2 flex items-center gap-3 text-[12px] text-white/45">
+                <Clock size={13} className="shrink-0 text-white/30" />
+                {site.office.hours}
+              </p>
             </div>
 
             <div className="mt-6 overflow-hidden rounded-sm border border-white/10">
               <iframe
-                title={`${site.name} — Ariyalur branch`}
+                title={`${site.name} — ${site.office.name} office`}
                 src={mapEmbed}
                 loading="lazy"
-                className="h-32 w-full grayscale"
+                className="h-32 w-full"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
+            <a
+              href={mapLink}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-white/50 transition-colors hover:text-white"
+            >
+              Get directions on Google Maps
+              <ArrowRight size={12} />
+            </a>
           </div>
         </div>
       </Container>

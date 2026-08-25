@@ -6,7 +6,7 @@ import Blobs from './Blobs';
 interface SectionProps {
   children: React.ReactNode;
   /** Surface tone. Alternate white / sand down a page, ink for emphasis bands. */
-  tone?: 'white' | 'shell' | 'forest' | 'ink' | 'gold';
+  tone?: 'white' | 'shell' | 'forest' | 'ink' | 'brand';
   size?: 'default' | 'tight' | 'loose';
   container?: false | 'default' | 'narrow' | 'wide';
   /** Drifting colour blobs behind the content. */
@@ -20,9 +20,9 @@ const tones = {
   shell: 'bg-sand text-muted',
   forest: 'bg-ink text-white/75',
   ink: 'bg-ink text-white/75',
-  /* Full-strength brand gold. Loud on purpose — one of these per page stops
-     the whole site reading as cream-on-cream. */
-  gold: 'surface-gold text-ink',
+  /* Full-strength brand green. Loud on purpose — one of these per page stops
+     the whole site reading as pale-on-pale. */
+  brand: 'surface-brand on-dark text-white/80',
 };
 
 const sizes = {

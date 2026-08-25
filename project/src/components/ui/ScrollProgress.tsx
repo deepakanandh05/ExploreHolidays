@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
-/** Thin gold bar across the top that fills as you scroll the page. */
+/** Thin brand bar across the top that fills as you scroll the page. */
 const ScrollProgress: React.FC = () => {
   const { scrollYProgress } = useScroll();
   const width = useSpring(scrollYProgress, {

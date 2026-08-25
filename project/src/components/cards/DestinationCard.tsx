@@ -21,7 +21,7 @@ const DestinationCard: React.FC<{ destination: Destination }> = ({
           imageClassName="group-hover:scale-[1.07]"
         >
           <div className="absolute bottom-3 left-3 z-10">
-            <span className="rounded-full bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-eyebrow text-ink">
+            <span className="rounded-full bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-eyebrow text-white">
               {destination.tag}
             </span>
           </div>

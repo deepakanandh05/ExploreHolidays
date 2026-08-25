@@ -8,7 +8,7 @@ interface SectionHeadingProps {
   title: React.ReactNode;
   lead?: string;
   align?: 'left' | 'center';
-  tone?: 'dark' | 'light' | 'onGold';
+  tone?: 'dark' | 'light' | 'onBrand';
   className?: string;
   action?: React.ReactNode;
 }
@@ -36,21 +36,21 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({
           className={cn(
             'mb-4 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-eyebrow',
             align === 'center' && 'justify-center',
-            tone === 'onGold' ? 'text-ink/70' : 'text-accent'
+            tone === 'onBrand' ? 'text-leaf' : 'text-accent'
           )}
         >
           <span
             aria-hidden
             className={cn(
               'h-[3px] w-6 shrink-0 rounded-full',
-              tone === 'onGold' ? 'bg-ink/60' : 'bg-brand'
+              tone === 'onBrand' ? 'bg-leaf/70' : 'bg-brand'
             )}
           />
           {index && (
             <span
               className={cn(
                 'font-display text-sm',
-                tone === 'light' ? 'text-white/40' : 'text-forest/30'
+                tone === 'light' || tone === 'onBrand' ? 'text-white/40' : 'text-forest/30'
               )}
             >
               {index}
@@ -62,9 +62,9 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({
 
       <h2
         className={cn(
-          'font-display text-[2rem] font-extrabold leading-[1.06] tracking-[-0.02em] sm:text-[2.5rem] lg:text-[3rem]',
-          tone === 'light' && 'text-3d-light',
-          tone === 'light' ? 'text-white' : 'text-ink'
+          'font-display text-[2rem] font-extrabold leading-[1.06] tracking-[-0.008em] sm:text-[2.5rem] lg:text-[3rem]',
+          (tone === 'light' || tone === 'onBrand') && 'text-3d-light',
+          tone === 'light' || tone === 'onBrand' ? 'text-white' : 'text-ink'
         )}
       >
         {title}
@@ -74,11 +74,9 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({
         <p
           className={cn(
             'mt-4 text-[15px] leading-relaxed',
-            tone === 'light'
+            tone === 'light' || tone === 'onBrand'
               ? 'text-white/70'
-              : tone === 'onGold'
-                ? 'text-ink/75'
-                : 'text-slate'
+              : 'text-slate'
           )}
         >
           {lead}

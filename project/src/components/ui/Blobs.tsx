@@ -7,15 +7,16 @@ import React from 'react';
 const Blobs: React.FC<{ variant?: 'warm' | 'cool' | 'mixed' }> = ({
   variant = 'warm',
 }) => {
-  // Kept deliberately faint. At the strength these started out, the gold and
-  // coral read as a peach wash across the whole section rather than as a
-  // subtle lift off flat white.
+  // Kept deliberately faint. At the strength these started out, the greens
+  // read as a wash across the whole section rather than as a subtle lift off
+  // flat white. `leaf` rather than `brand` in the warm mix — the deep canopy
+  // green blurs to a grey-green smudge, the bright one stays a tint.
   const palette =
     variant === 'cool'
-      ? ['bg-teal/10', 'bg-brand/10']
+      ? ['bg-teal/10', 'bg-leaf/12']
       : variant === 'mixed'
-        ? ['bg-brand/12', 'bg-accent/8', 'bg-teal/8']
-        : ['bg-brand/12', 'bg-accent/8'];
+        ? ['bg-leaf/14', 'bg-accent/8', 'bg-teal/8']
+        : ['bg-leaf/14', 'bg-accent/8'];
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">

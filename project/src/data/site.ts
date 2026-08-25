@@ -1,9 +1,9 @@
 import type { NavItem } from '../types';
 
 export const site = {
-  name: 'ExploreKey Holidays',
-  shortName: 'ExploreKey',
-  tagline: 'Your trusted travel partner in South India',
+  name: 'Greentree Holidays',
+  shortName: 'Greentree',
+  tagline: 'Explore · Relax · Reconnect',
   businessType: 'Tour Operator & Travel Agency',
   specialty:
     'Budget-friendly, customizable group and family tours across South India',
@@ -11,49 +11,55 @@ export const site = {
     'A tour operator based in Ariyalur, planning budget-friendly, fully customizable group and family holidays across Kerala, Karnataka and Tamil Nadu.',
   established: 2018,
 
-  phone: '+91 88387 95836',
-  phoneHref: 'tel:+918838795836',
+  phone: '+91 97915 81708',
+  phoneHref: 'tel:+919791581708',
   phoneAlt: '+91 82204 88983',
   phoneAltHref: 'tel:+918220488983',
   phoneAltLabel: 'Goa bookings',
-  whatsapp: '918838795836',
-  email: 'eexplorekey@gmail.com',
+  whatsapp: '919791581708',
 
-  branches: [
-    {
-      name: 'Ariyalur',
-      lines: [
-        'No 95, A, R.S. Mathur, South Street',
-        'Asaveerankudikadu',
-        'Ariyalur – 621719, Tamil Nadu',
-      ],
-      hours: 'Open 24 hours',
-      mapQuery: 'Asaveerankudikadu,+Ariyalur,+Tamil+Nadu+621719',
-    },
-    {
-      name: 'Vriddhachalam',
-      lines: [
-        'W Vellala Street, Pe. Ponneri',
-        'Behind Lavanya Driving School, Pennadam',
-        'Vriddhachalam – 606105, Tamil Nadu',
-      ],
-      hours: 'Open 24 hours',
-      mapQuery: 'Pennadam,+Vriddhachalam,+Tamil+Nadu+606105',
-    },
-  ],
+  /** Single office. Phone and WhatsApp are the only other ways in — there is
+      no public email address, so nothing on the site should offer one. */
+  office: {
+    name: 'Ariyalur',
+    lines: [
+      '753H CH5, KK Nagar',
+      'Udayarpalayam Anakarai Main Road',
+      'Sendurai (PO & TK)',
+      'Ariyalur (DT) – 621714, Tamil Nadu',
+    ],
+    hours: 'Open 24 hours',
+    /** Geocoded via OpenStreetMap Nominatim for the 621714 PIN. */
+    lat: 11.2538986,
+    lon: 79.1771548,
+  },
 
   socials: [
-    // Facebook and YouTube are still generic homepage links — they go to the
-    // platform, not to ExploreKey. Swap in the real profile URLs when you
-    // have them, or drop the entries so the icons stop showing.
-    { label: 'Facebook', href: 'https://facebook.com' },
-    { label: 'Instagram', href: 'https://www.instagram.com/explorekey_holidays' },
-    { label: 'YouTube', href: 'https://youtube.com' },
+    { label: 'Instagram', href: 'https://www.instagram.com/greentree_holidays' },
   ],
 };
 
-/** Primary branch map embed. */
-export const mapEmbed = `https://www.google.com/maps?q=${site.branches[0].mapQuery}&output=embed`;
+/**
+ * Office map embed — OpenStreetMap, not Google.
+ *
+ * `google.com/maps?q=...&output=embed` is dead: it now answers 404 *and* sends
+ * `X-Frame-Options: SAMEORIGIN`, so no site but Google's own can frame it. That
+ * is what put a browser error page in the footer and contact page. Google's
+ * supported replacement is the Maps Embed API, which needs a billed API key;
+ * OSM needs nothing and is free to frame.
+ *
+ * `mapLink` still sends people to Google Maps for directions — that is a
+ * top-level navigation, which Google allows.
+ */
+const bbox = (d: number) =>
+  [site.office.lon - d, site.office.lat - d * 0.6, site.office.lon + d, site.office.lat + d * 0.6].join(',');
+
+export const mapEmbed =
+  `https://www.openstreetmap.org/export/embed.html?bbox=${bbox(0.012)}` +
+  `&layer=mapnik&marker=${site.office.lat},${site.office.lon}`;
+
+export const mapLink =
+  `https://www.google.com/maps/search/?api=1&query=${site.office.lat},${site.office.lon}`;
 
 export const whatsappLink = (message: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
@@ -67,7 +73,9 @@ export const nav: NavItem[] = [
   // uncomment this line to put the tab back.
   // { label: 'Stays', to: '/stay' },
   { label: 'Experiences', to: '/experiences' },
-  { label: 'Reviews', to: '/reviews' },
+  // Hidden from the nav for now, same as Stays above. The /reviews route and
+  // page are untouched — uncomment this line to put the tab back.
+  // { label: 'Reviews', to: '/reviews' },
   { label: 'Contact', to: '/contact' },
 ];
 

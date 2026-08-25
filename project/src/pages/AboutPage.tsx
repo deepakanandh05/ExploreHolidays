@@ -34,7 +34,7 @@ const AboutPage: React.FC = () => (
     <PageHero
       eyebrow={`Since ${site.established}`}
       title="Budget group tours, planned properly"
-      lead="A tour operator out of Ariyalur and Vriddhachalam, running customizable group and family holidays across Kerala, Karnataka and Tamil Nadu since 2018."
+      lead="A tour operator out of Ariyalur, running customizable group and family holidays across Kerala, Karnataka and Tamil Nadu since 2018."
       image="https://images.pexels.com/photos/32262515/pexels-photo-32262515.jpeg?auto=compress&cs=tinysrgb&w=1920&h=760&fit=crop"
       crumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]}
     />
@@ -62,7 +62,7 @@ const AboutPage: React.FC = () => (
         <div className="lg:col-span-6 lg:order-1">
           <Reveal>
             <p className="eyebrow">Our story</p>
-            <h2 className="mt-4 font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.6rem]">
+            <h2 className="mt-4 font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.008em] text-ink sm:text-[2.6rem]">
               A good trip should not
               <br className="hidden sm:block" /> depend on{' '}
               <span className="accent-italic">how much</span>
@@ -86,9 +86,9 @@ const AboutPage: React.FC = () => (
               </p>
               <p>
                 Today we run customizable packages across Kerala, Karnataka and
-                Tamil Nadu, plus a Goa desk, from two branches at Ariyalur and
-                Vriddhachalam. Both are open around the clock, which matters
-                more than it sounds when a train is late.
+                Tamil Nadu, plus a Goa desk, from our office at Sendurai in
+                Ariyalur. It is open around the clock, which matters more than
+                it sounds when a train is late.
               </p>
             </div>
           </Reveal>
@@ -145,7 +145,7 @@ const AboutPage: React.FC = () => (
         {services.map((service, i) => (
           <Reveal key={service.title} delay={(i % 3) * 0.07}>
             <div className="group h-full rounded-md border border-line bg-white/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-card-hover">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand/15 font-display text-[15px] font-bold text-ink transition-colors group-hover:bg-brand">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand/15 font-display text-[15px] font-bold text-brand-700 transition-colors group-hover:bg-brand group-hover:text-white">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <h3 className="mt-5 font-display text-[17px] font-bold leading-snug text-ink">

@@ -13,14 +13,21 @@
      harder white than the content sitting on top of them. */
   body {
     @apply font-sans text-muted;
-    background-color: #fdfbf7;
+    background-color: #fbfdf9;
   }
 
+  /* Fraunces is variable on two axes. A high optical size is what makes it
+     read as a display face rather than a body serif — the hairlines thin out
+     and the terminals sharpen. Tracking comes back toward 0 because serifs
+     already give the line its texture; the tight sans tracking made headings
+     collide. */
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display font-bold tracking-tight text-ink;
+    @apply font-display font-bold text-ink;
+    font-variation-settings: 'opsz' 120;
+    letter-spacing: -0.015em;
   }
 
   ::selection {
@@ -41,44 +48,57 @@
     background-image: linear-gradient(
       172deg,
       #ffffff 0%,
-      #fffdfa 42%,
-      #fdfaf5 78%,
-      #fbf8f2 100%
+      #fdfffb 42%,
+      #f9fdf6 78%,
+      #f5faf1 100%
     );
   }
 
   /**
-   * Brand-gold band. Used once or twice a page as a hard stop between the
-   * cream sections — the site was reading as one continuous off-white scroll,
-   * which is what made it feel like a boutique agency rather than a tour
-   * operator people actually ring up.
+   * Full-strength brand band. Used once or twice a page as a hard stop between
+   * the pale sections — the site was reading as one continuous off-white
+   * scroll, which is what made it feel like a boutique agency rather than a
+   * tour operator people actually ring up.
+   *
+   * Deep enough to carry white text; the lighter canopy tone runs through the
+   * middle so it reads as foliage rather than a flat colour fill.
    */
-  .surface-gold {
+  .surface-brand {
     background-image: linear-gradient(
       135deg,
-      #ffd74a 0%,
-      #f5a524 46%,
-      #e8941a 100%
+      #123f0c 0%,
+      #2f7a18 48%,
+      #1c5511 100%
     );
   }
 
   /**
-   * Emphasis voice. A Fraunces italic set slightly larger than the sans it
-   * sits inside, with the optical size pushed up so the serifs stay crisp at
-   * headline scale. Use it on two or three words of a heading — never a whole
-   * one, or it stops being emphasis.
+   * Emphasis voice — the brush script from the logo's own wordmark, so the
+   * stressed words on a page are lettered the same way the brand is. Use it on
+   * two or three words of a heading, never a whole one, or it stops being
+   * emphasis and starts being a greetings card.
+   *
+   * Yellowtail's x-height is small and it carries a real slant, so it needs
+   * the size bump and the right-hand padding — without them it reads as a
+   * smaller, weaker word than the Fraunces around it and the final letter's
+   * tail clips into whatever follows.
    */
   .accent-italic {
-    font-family: 'Fraunces', Georgia, serif;
-    font-style: italic;
-    /* Matched to the extrabold sans it sits beside. At 600 with a high optical
-       size the hairlines went thin and the word read as a different, lighter
-       voice dropped into the middle of the line rather than emphasis. */
-    font-weight: 700;
-    font-variation-settings: 'opsz' 36;
-    font-size: 1em;
-    letter-spacing: -0.02em;
-    padding-right: 0.05em;
+    font-family: 'Yellowtail', 'Fraunces', cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.24em;
+    line-height: 0.9;
+    letter-spacing: 0;
+    padding-right: 0.12em;
+    color: theme('colors.brand.600');
+  }
+
+  /* On ink and photographic bands the deep green disappears — the sunlit
+     canopy tone is the one that survives there. */
+  .surface-brand .accent-italic,
+  .on-dark .accent-italic {
+    color: theme('colors.leaf');
   }
 
   /**
@@ -88,11 +108,11 @@
    */
   .text-3d {
     text-shadow:
-      0 1px 0 rgba(18, 16, 14, 0.13),
-      0 2px 0 rgba(18, 16, 14, 0.11),
-      0 3px 0 rgba(18, 16, 14, 0.09),
-      0 4px 0 rgba(18, 16, 14, 0.06),
-      0 10px 22px rgba(18, 16, 14, 0.22);
+      0 1px 0 rgba(10, 31, 14, 0.13),
+      0 2px 0 rgba(10, 31, 14, 0.11),
+      0 3px 0 rgba(10, 31, 14, 0.09),
+      0 4px 0 rgba(10, 31, 14, 0.06),
+      0 10px 22px rgba(10, 31, 14, 0.22);
   }
 
   /* Same idea over photography, where the job is separation from the image. */
@@ -104,13 +124,15 @@
       0 14px 34px rgba(0, 0, 0, 0.55);
   }
 
-  /* Gold extrusion for numerals and stats on ink. */
-  .text-3d-gold {
+  /* Extrusion for numerals and stats on the ink band. The ramp walks down
+     into the forest green behind them rather than to neutral black, so the
+     digits look carved out of the surface instead of dropped onto it. */
+  .text-3d-brand {
     text-shadow:
-      0 1px 0 #a86a08,
-      0 2px 0 #8d5906,
-      0 3px 0 #6f4605,
-      0 4px 0 #573604,
+      0 1px 0 #4f8c1e,
+      0 2px 0 #3a6d16,
+      0 3px 0 #2a5210,
+      0 4px 0 #1c380a,
       0 12px 26px rgba(0, 0, 0, 0.5);
   }
 
@@ -121,9 +143,9 @@
    */
   .card-3d {
     box-shadow:
-      0 1px 2px rgba(18, 16, 14, 0.08),
-      0 8px 16px -6px rgba(18, 16, 14, 0.12),
-      0 24px 48px -12px rgba(18, 16, 14, 0.16);
+      0 1px 2px rgba(10, 31, 14, 0.08),
+      0 8px 16px -6px rgba(10, 31, 14, 0.12),
+      0 24px 48px -12px rgba(10, 31, 14, 0.16);
     transition:
       transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -132,9 +154,9 @@
   .card-3d:hover {
     transform: translateY(-6px);
     box-shadow:
-      0 2px 4px rgba(18, 16, 14, 0.10),
-      0 16px 28px -8px rgba(18, 16, 14, 0.18),
-      0 44px 72px -16px rgba(18, 16, 14, 0.26);
+      0 2px 4px rgba(10, 31, 14, 0.10),
+      0 16px 28px -8px rgba(10, 31, 14, 0.18),
+      0 44px 72px -16px rgba(10, 31, 14, 0.26);
   }
 
   .eyebrow {
@@ -159,19 +181,19 @@
   .scrim {
     background: linear-gradient(
       to top,
-      rgba(18, 16, 14, 0.94) 0%,
-      rgba(18, 16, 14, 0.55) 40%,
-      rgba(18, 16, 14, 0.05) 74%,
-      rgba(18, 16, 14, 0) 100%
+      rgba(10, 31, 14, 0.94) 0%,
+      rgba(10, 31, 14, 0.55) 40%,
+      rgba(10, 31, 14, 0.05) 74%,
+      rgba(10, 31, 14, 0) 100%
     );
   }
 
   .scrim-soft {
     background: linear-gradient(
       to top,
-      rgba(18, 16, 14, 0.78) 0%,
-      rgba(18, 16, 14, 0.26) 46%,
-      rgba(18, 16, 14, 0) 80%
+      rgba(10, 31, 14, 0.78) 0%,
+      rgba(10, 31, 14, 0.26) 46%,
+      rgba(10, 31, 14, 0) 80%
     );
   }
 
@@ -182,10 +204,10 @@
   .scrim-hero {
     background: linear-gradient(
       100deg,
-      rgba(18, 16, 14, 0.88) 0%,
-      rgba(18, 16, 14, 0.66) 34%,
-      rgba(18, 16, 14, 0.22) 68%,
-      rgba(18, 16, 14, 0.06) 100%
+      rgba(10, 31, 14, 0.88) 0%,
+      rgba(10, 31, 14, 0.66) 34%,
+      rgba(10, 31, 14, 0.22) 68%,
+      rgba(10, 31, 14, 0.06) 100%
     );
   }
 
@@ -193,23 +215,22 @@
      different exposures. A touch of saturation and contrast pulls them onto a
      common, warmer footing so nothing reads flat. */
   .img-vivid {
-    filter: saturate(1.12) contrast(1.06);
+    filter: saturate(1.14) contrast(1.06);
   }
 
-  /* Gold gradient text, used sparingly on hero numerals and stats.
-     This one is tuned for DARK backgrounds — the light mid-stop would wash
-     out on white. */
-  .text-gradient-gold {
-    background: linear-gradient(96deg, #f5a524 0%, #ffd479 46%, #f5a524 100%);
+  /* Canopy gradient text, used sparingly on hero numerals and stats.
+     Tuned for DARK backgrounds — the light mid-stop would wash out on white. */
+  .text-gradient-brand {
+    background: linear-gradient(96deg, #5fa32a 0%, #a6d45e 46%, #5fa32a 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* Same gold, weighted deeper so it still reads as gold — not pale yellow —
-     when set on white. Used by the logo wordmark in the light header. */
-  .text-gradient-gold-deep {
-    background: linear-gradient(96deg, #c07e0c 0%, #f0a11c 45%, #db8e0f 100%);
+  /* Same ramp weighted deeper so it still reads as forest — not lime — when
+     set on the pale surfaces. */
+  .text-gradient-brand-deep {
+    background: linear-gradient(96deg, #123f0c 0%, #3f8f1e 45%, #1f5c12 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

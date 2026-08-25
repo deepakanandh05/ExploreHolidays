@@ -28,7 +28,7 @@ const PackageCard: React.FC<PackageCardProps> = ({ pkg, className }) => (
               {pkg.days}D / {pkg.nights}N
             </span>
             {pkg.featured && (
-              <span className="rounded-full bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-eyebrow text-ink">
+              <span className="rounded-full bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-eyebrow text-white">
                 Popular
               </span>
             )}

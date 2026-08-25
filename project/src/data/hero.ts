@@ -1,44 +1,28 @@
-export interface HeroSlide {
-  image: string;
-  eyebrow: string;
+/**
+ * The hero is a single statement, not a three-slide rotation.
+ *
+ * It went through a Pinterest embed first, which turned out to render the pin
+ * as a small fixed-aspect card carrying Pinterest's Save button and the
+ * pinner's attribution — nothing you can run full-bleed. This is the animated
+ * GIF from `gif/` instead, re-encoded into `public/hero.gif`: the bottom 18px
+ * were cropped off to remove a burned-in watermark, and all 28 frames share
+ * one 128-colour palette, which is what keeps it to 1.25MB (per-frame palettes
+ * defeat GIF's inter-frame compression and tripled it).
+ *
+ * Caveat: the source is 660x281, so it is upscaled roughly 2.7x across a
+ * full-width hero. It gets away with it because the footage is soft and sits
+ * under a scrim — a sharper clip at this size would not.
+ */
+export const hero = {
+  eyebrow: 'Kerala · Western Ghats',
   /** Rendered as a pull-quote, so keep it short and write it to be *said*. */
-  quote: string;
-  subtext: string;
-  ctaLabel: string;
-  ctaTo: string;
-}
-
-export const heroSlides: HeroSlide[] = [
-  {
-    image: 'https://images.pexels.com/photos/1287075/pexels-photo-1287075.jpeg',
-    eyebrow: 'Kerala · Western Ghats',
-    quote: 'The hills are quieter\nbefore seven',
-    subtext:
-      'Three days in Munnar from ₹3,239 a head — sunrise at Top Station and nothing you have to rush for.',
-    ctaLabel: 'See the Munnar journey',
-    ctaTo: '/packages/munnar-getaway',
-  },
-  {
-    image:
-      'https://images.pexels.com/photos/1144176/pexels-photo-1144176.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop',
-    eyebrow: 'Alleppey · Vembanad',
-    quote: 'Three days\non moving water',
-    subtext:
-      'A houseboat through the canals, village walks at dusk, and food cooked on board. From ₹3,499.',
-    ctaLabel: 'See the backwater journey',
-    ctaTo: '/packages/alleppey-backwaters',
-  },
-  {
-    image:
-      'https://images.pexels.com/photos/1809644/pexels-photo-1809644.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop',
-    eyebrow: 'Wayanad · Western Ghats',
-    quote: 'Forests that start\nwhere the road ends',
-    subtext:
-      'Safaris at first light, Edakkal caves, and a peak trek that earns its view. From ₹4,599.',
-    ctaLabel: 'See the wildlife journey',
-    ctaTo: '/packages/wayanad-wildlife',
-  },
-];
+  quote: 'The hills are quieter\nbefore seven',
+  subtext:
+    'Three days in Munnar from ₹3,239 a head — sunrise at Top Station and nothing you have to rush for.',
+  ctaLabel: 'See the Munnar journey',
+  ctaTo: '/packages/munnar-getaway',
+  image: '/hero.gif',
+};
 
 export const galleryImages = [
   'https://i.pinimg.com/1200x/b9/74/0a/b9740a34ba67edb133591cb297723efa.jpg',

@@ -1,11 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Home, Phone, MessageCircle, Instagram, Mail } from 'lucide-react';
+import { Home, Phone, MessageCircle, Instagram } from 'lucide-react';
 import { site, whatsappLink } from '../../data/site';
 
 const wa = whatsappLink(
   `Hi ${site.shortName}, I'd like to plan a trip.`
 );
+
+/* Looked up by label rather than by index — the socials list has changed
+   length before, and a positional lookup silently yields undefined. */
+const instagram = site.socials.find((s) => s.label === 'Instagram');
 
 /**
  * Desktop: a single WhatsApp bubble.
@@ -51,22 +55,17 @@ const FloatingActions: React.FC = () => (
         >
           <MessageCircle size={22} />
         </a>
-        <a
-          href={site.socials[1].href}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Instagram"
-          className="flex h-11 w-11 items-center justify-center text-slate transition-colors hover:text-forest"
-        >
-          <Instagram size={19} />
-        </a>
-        <a
-          href={`mailto:${site.email}`}
-          aria-label="Email us"
-          className="flex h-11 w-11 items-center justify-center text-slate transition-colors hover:text-forest"
-        >
-          <Mail size={19} />
-        </a>
+        {instagram && (
+          <a
+            href={instagram.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+            className="flex h-11 w-11 items-center justify-center text-slate transition-colors hover:text-forest"
+          >
+            <Instagram size={19} />
+          </a>
+        )}
       </div>
     </nav>
   </>

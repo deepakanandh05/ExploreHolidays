@@ -80,13 +80,13 @@ const Header: React.FC = () => {
           </nav>
 
           <div className="ml-auto flex items-center gap-3">
-            {/* Brand gold on ink — the logo's own pairing, so the one loud
-                thing in the header still reads as ExploreKey. */}
+            {/* Canopy green with white type — the logo's own pairing, so the
+                one loud thing in the header still reads as Greentree. */}
             <motion.a
               href={site.phoneHref}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
-              className="hidden items-center gap-2 rounded-full bg-brand px-5 py-3 text-[14px] font-bold text-ink shadow-gold transition-colors hover:bg-brand-600 sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-brand px-5 py-3 text-[14px] font-bold text-white transition-colors hover:bg-brand-600 sm:inline-flex"
             >
               <Phone size={15} />
               {site.phone}
@@ -131,7 +131,7 @@ const Header: React.FC = () => {
                         cn(
                           'block rounded-sm px-4 py-3 font-display text-lg font-bold transition-colors',
                           isActive
-                            ? 'bg-brand text-ink'
+                            ? 'bg-brand text-white'
                             : 'text-ink hover:bg-brand/15'
                         )
                       }
@@ -144,7 +144,7 @@ const Header: React.FC = () => {
                 <div className="mt-5 flex flex-col gap-3">
                   <a
                     href={site.phoneHref}
-                    className="flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-bold text-ink shadow-gold"
+                    className="flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-bold text-white"
                   >
                     <Phone size={15} />
                     {site.phone}

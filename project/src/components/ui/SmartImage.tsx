@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { cn } from '../../lib/cn';
 
@@ -26,6 +26,22 @@ const SmartImage: React.FC<SmartImageProps> = ({
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(
     'loading'
   );
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  /**
+   * `onLoad` alone is not enough. A cached or same-origin image can finish
+   * decoding before React attaches the handler, in which case the event never
+   * fires, `status` stays 'loading' and the image sits at opacity-0 forever —
+   * a blank panel where the picture should be. Remote CDN images are slow
+   * enough to hide this; a local file is not.
+   *
+   * So re-check `complete` after mount, and whenever the source changes.
+   */
+  useEffect(() => {
+    setStatus('loading');
+    const el = imgRef.current;
+    if (el?.complete) setStatus(el.naturalWidth > 0 ? 'loaded' : 'error');
+  }, [src]);
 
   // Only default to `relative` when the caller hasn't set its own position.
   // Tailwind emits `.relative` after `.absolute`, so a caller passing
@@ -55,6 +71,7 @@ const SmartImage: React.FC<SmartImageProps> = ({
         </div>
       ) : (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}

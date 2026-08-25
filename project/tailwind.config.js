@@ -1,42 +1,47 @@
 /** @type {import('tailwindcss').Config} */
 
 /**
- * Palette is derived from the ExploreKey logo — gold mountains on black.
+ * Palette is sampled straight out of the Greentree Holidays logo — deep forest
+ * wordmark, sunlit canopy, and the warm sunset behind the lighthouse.
  *
- * Canonical names are `brand` (gold), `ink` (near-black), `accent` (coral),
- * `sand`, `line`, `muted`. The legacy names below them (forest / terracotta /
- * shell / stone / slate / turmeric / moss) are ALIASES kept so existing markup
- * keeps working; they point at the same values. Prefer the canonical names in
- * new code.
+ * Canonical names are `brand` (canopy green), `ink` (forest near-black),
+ * `accent` (sunset amber), `sand`, `line`, `muted`, `leaf`, `sun`. The legacy
+ * names below them (forest / terracotta / shell / stone / slate / turmeric /
+ * moss) are ALIASES kept so existing markup keeps working; they point at the
+ * same values. Prefer the canonical names in new code.
  */
-// Sampled from the logo's gradient: deep amber at the edges, bright
-// yellow through the middle.
+// Sampled from the logo's canopy (#347212) and the deep wordmark (#002904).
+// `DEFAULT` is the workhorse: dark enough to carry white text at 5.3:1.
 const brand = {
-  DEFAULT: '#F5A524',
-  400: '#FFD74A', // logo highlight
-  600: '#DB8E0F',
-  700: '#A86A08',
-  50: '#FEF6E7',
+  DEFAULT: '#2F7A18',
+  400: '#7FB43C', // sunlit top of the canopy
+  600: '#1F5C12',
+  700: '#123F0C',
+  50: '#EEF6E8',
 };
 
 const ink = {
-  DEFAULT: '#12100E', // logo black
-  800: '#1C1916',
-  700: '#2A2622',
-  600: '#3A342E',
-  50: '#F5F1EA',
+  DEFAULT: '#0A1F0E', // logo wordmark green-black
+  800: '#123018',
+  700: '#1B4022',
+  600: '#2C5433',
+  50: '#F0F5EE',
 };
 
+// The sunset behind the lighthouse. Now the *warm* note against all the green,
+// which is the job the old coral was doing.
 const accent = {
-  DEFAULT: '#FF5C39', // CTAs — loud on purpose
-  600: '#E8431F',
-  50: '#FFEDE8',
+  DEFAULT: '#E07B1F',
+  600: '#C4640F',
+  50: '#FDF1E2',
 };
 
-const sand = '#FAF7F2';
-const line = '#E8E0D4';
-const muted = '#4A453D'; // darkened — the old #6B655C washed out on sand
-const teal = '#12B5A0'; // cool contrast against all the warm
+const sand = '#F5F8F1';
+const line = '#DFE7D8';
+const muted = '#44503F'; // green-cast grey so body copy sits in the same family
+const leaf = '#7FB43C'; // bright highlight — the tree's sunlit edge
+const sun = '#F5B03C'; // logo sunset, for small warm accents
+const teal = '#0E93A8'; // the lagoon — cool contrast that stays clear of green
 
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -49,23 +54,28 @@ export default {
         sand,
         line,
         muted,
+        leaf,
+        sun,
         teal,
 
         // --- legacy aliases (see note above) ---
         forest: ink,
         moss: ink[700],
         terracotta: accent,
-        turmeric: brand.DEFAULT,
+        turmeric: sun,
         shell: sand,
         stone: line,
         slate: muted,
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        display: ['Outfit', 'system-ui', 'sans-serif'],
-        /* Fraunces carries the italic. Two geometric sans faces gave the page
-           no tonal contrast at all — this is the voice that breaks it up. */
+        /* Headlines are Fraunces. The logo is hand-lettered and leafy; a
+           geometric sans fought it. Fraunces has the same organic weight, and
+           its optical-size axis keeps the serifs crisp at display sizes. */
+        display: ['Fraunces', 'Georgia', 'serif'],
         serif: ['Fraunces', 'Georgia', 'serif'],
+        /* The logo's own brush lettering, for two or three emphasised words. */
+        script: ['Yellowtail', 'Fraunces', 'cursive'],
       },
       borderRadius: {
         sm: '8px',
@@ -74,10 +84,10 @@ export default {
         xl: '30px',
       },
       boxShadow: {
-        card: '0 2px 14px rgba(18, 16, 14, 0.06)',
-        'card-hover': '0 22px 48px rgba(18, 16, 14, 0.20)',
-        glow: '0 0 0 4px rgba(255, 92, 57, 0.18)',
-        gold: '0 10px 30px rgba(245, 165, 36, 0.28)',
+        card: '0 2px 14px rgba(10, 31, 14, 0.07)',
+        'card-hover': '0 22px 48px rgba(10, 31, 14, 0.22)',
+        glow: '0 0 0 4px rgba(224, 123, 31, 0.20)',
+        brand: '0 10px 30px rgba(47, 122, 24, 0.30)',
       },
       letterSpacing: {
         eyebrow: '0.16em',

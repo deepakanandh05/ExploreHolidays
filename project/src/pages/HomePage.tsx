@@ -1,5 +1,5 @@
 import React from 'react';
-import HeroCarousel from '../components/carousel/HeroCarousel';
+import Hero from '../components/sections/home/Hero';
 import PositioningStrip from '../components/sections/home/PositioningStrip';
 import SignatureJourneys from '../components/sections/home/SignatureJourneys';
 import OurStory from '../components/sections/home/OurStory';
@@ -7,7 +7,6 @@ import StatsBand from '../components/sections/StatsBand';
 import WhyUs from '../components/sections/home/WhyUs';
 import TestimonialsSection from '../components/sections/home/TestimonialsSection';
 import CtaBand from '../components/sections/CtaBand';
-import { heroSlides } from '../data/hero';
 
 /**
  * The home page previews rather than replicates — Destinations, Stays,
@@ -16,7 +15,7 @@ import { heroSlides } from '../data/hero';
  */
 const HomePage: React.FC = () => (
   <>
-    <HeroCarousel slides={heroSlides} />
+    <Hero />
     <PositioningStrip />
     <SignatureJourneys />
     <OurStory />

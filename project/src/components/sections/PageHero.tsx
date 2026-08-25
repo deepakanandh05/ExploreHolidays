@@ -49,7 +49,7 @@ const PageHero: React.FC<PageHeroProps> = ({
           {eyebrow}
         </p>
 
-        <h1 className="text-3d-light font-display text-[2.3rem] font-extrabold leading-[1.06] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.4rem]">
+        <h1 className="text-3d-light font-display text-[2.3rem] font-extrabold leading-[1.06] tracking-[-0.008em] text-white sm:text-5xl lg:text-[3.4rem]">
           {title}
         </h1>
 

@@ -7,7 +7,6 @@ import {
   MessageCircle,
   AlertCircle,
   Copy,
-  Mail,
   Phone,
 } from 'lucide-react';
 import { useEnquiry } from '../../context/EnquiryContext';
@@ -58,11 +57,6 @@ const buildMessage = (f: FormState, subject: string | null) =>
   ]
     .filter((line): line is string => line !== null)
     .join('\n');
-
-const mailtoLink = (message: string, subject: string | null) =>
-  `mailto:${site.email}?subject=${encodeURIComponent(
-    subject ? `Enquiry — ${subject}` : 'Trip enquiry'
-  )}&body=${encodeURIComponent(message)}`;
 
 const EnquiryModal: React.FC = () => {
   const { isOpen, subject, close } = useEnquiry();
@@ -227,14 +221,6 @@ const EnquiryModal: React.FC = () => {
                     <Copy size={14} />
                     {copied ? 'Copied' : 'Copy details'}
                   </button>
-
-                  <a
-                    href={mailtoLink(waMessage, subject)}
-                    className="inline-flex items-center justify-center gap-2 rounded-sm border border-stone px-4 py-3 text-[13px] font-medium text-forest transition-colors hover:border-forest"
-                  >
-                    <Mail size={14} />
-                    Email it
-                  </a>
 
                   <a
                     href={site.phoneHref}

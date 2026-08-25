@@ -1,8 +1,11 @@
 import type { Testimonial } from '../types';
 
 // PLACEHOLDER reviews — replace with the client's real ones before launch.
-// Avatars render as initials on purpose: never put a real person's photograph
-// against a review they did not write.
+//
+// `image` is a photograph *from the trip*, not a portrait of the reviewer, and
+// `initials` still stands in for a face. That distinction matters: these are
+// real, identifiable customers in the company's own photos, and the review text
+// beside them is invented. Keep it that way until the real reviews land.
 export const testimonials: Testimonial[] = [
   {
     id: 1,
@@ -13,6 +16,8 @@ export const testimonials: Testimonial[] = [
     text: 'Twelve of us went to Munnar and it worked out cheaper per head than anything else we were quoted. Pick-up from the station was on time and the hotel was better than we expected for the price.',
     trip: 'Munnar Getaway',
     date: 'March 2026',
+    image: '/gallery/wp8.jpg',
+    place: 'Munnar',
   },
   {
     id: 2,
@@ -23,6 +28,8 @@ export const testimonials: Testimonial[] = [
     text: 'The houseboat night in Alleppey was the highlight. Food on board was unlimited and genuinely good, and the village walk the next morning was not something we would have found on our own.',
     trip: 'Alleppey Backwaters',
     date: 'February 2026',
+    image: '/gallery/wp6.jpg',
+    place: 'Alleppey',
   },
   {
     id: 3,
@@ -33,6 +40,8 @@ export const testimonials: Testimonial[] = [
     text: 'Coorg with a group of fifteen. Everything was organised — coffee estate, Abbey Falls, rafting — and the driver knew the roads properly. No hidden charges at the end, which is rare.',
     trip: 'Coorg Coffee Trail',
     date: 'January 2026',
+    image: '/gallery/wp2.jpg',
+    place: 'Coorg',
   },
   {
     id: 4,
@@ -43,6 +52,8 @@ export const testimonials: Testimonial[] = [
     text: 'We took the couple package to Varkala. Private car throughout, quiet hotel on the cliff, and they arranged the massage without us chasing. Worth the higher per-head rate for two people.',
     trip: 'Varkala Couple Retreat',
     date: 'December 2025',
+    image: '/gallery/wp9.jpg',
+    place: 'Varkala',
   },
   {
     id: 5,
@@ -53,6 +64,8 @@ export const testimonials: Testimonial[] = [
     text: 'Wayanad was excellent — the safari and Chembra trek were well timed and the guide knew the forest. Only note is that day three ran long; otherwise no complaints.',
     trip: 'Wayanad Wildlife',
     date: 'November 2025',
+    image: '/gallery/wp10.jpg',
+    place: 'Wayanad',
   },
   {
     id: 6,
@@ -63,6 +76,8 @@ export const testimonials: Testimonial[] = [
     text: 'Took our parents to Ooty and Kodaikanal. The pace was judged well for them and the toy train was booked in advance so we did not queue at all. Small thing, but it made the day.',
     trip: 'Ooty & Kodaikanal',
     date: 'October 2025',
+    image: '/gallery/wp7.jpg',
+    place: 'Ooty',
   },
   {
     id: 7,
@@ -70,9 +85,11 @@ export const testimonials: Testimonial[] = [
     location: 'Perambalur',
     initials: 'VB',
     rating: 5,
-    text: 'Ran our college batch of eighty through ExploreKey. Budget per head was agreed upfront and they stuck to it. Staff rooming was kept separate as asked and a coordinator travelled with us.',
+    text: 'Ran our college batch of eighty through Greentree. Budget per head was agreed upfront and they stuck to it. Staff rooming was kept separate as asked and a coordinator travelled with us.',
     trip: 'College & Institutional Tour',
     date: 'September 2025',
+    image: '/gallery/wp1.jpg',
+    place: 'Kodaikanal',
   },
   {
     id: 8,
@@ -83,6 +100,8 @@ export const testimonials: Testimonial[] = [
     text: 'Booked the Goa promotional package. For the price it was hard to fault — decent hotel, the cruise was included, and the North Goa circuit covered everything we wanted to see.',
     trip: 'Goa Special · 3D/2N',
     date: 'August 2025',
+    image: '/gallery/wp3.jpg',
+    place: 'Goa',
   },
   {
     id: 9,
@@ -93,6 +112,8 @@ export const testimonials: Testimonial[] = [
     text: 'Kanyakumari and Rameswaram over four days. A lot of driving, but they were upfront about that and broke it up sensibly. Sunrise at the tip was worth the early start.',
     trip: 'Kanyakumari & Rameswaram',
     date: 'July 2025',
+    image: '/gallery/wp4.jpg',
+    place: 'Kanyakumari',
   },
 ];
 

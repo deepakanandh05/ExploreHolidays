@@ -78,6 +78,10 @@ export interface Testimonial {
   text: string;
   trip: string;
   date: string;
+  /** Photograph from the trip itself — not a portrait of the reviewer. */
+  image: string;
+  /** Place label shown on the photo. */
+  place: string;
 }
 
 export interface Stat {

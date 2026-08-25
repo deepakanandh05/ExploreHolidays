@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import Section from '../../ui/Section';
 import SectionHeading from '../../ui/SectionHeading';
 import Reveal from '../../ui/Reveal';
-import TestimonialCarousel from '../../carousel/TestimonialCarousel';
+import ArcCarousel from '../../carousel/ArcCarousel';
 import { averageRating, testimonials } from '../../../data/testimonials';
 
 const TestimonialsSection: React.FC = () => (
@@ -13,8 +13,8 @@ const TestimonialsSection: React.FC = () => (
       eyebrow={`${averageRating} average from ${testimonials.length} reviews`}
       title={
         <>
-          What travellers say
-          <br className="hidden sm:block" /> when they get back
+          Journeys in frames,
+          <br className="hidden sm:block" /> in their words
         </>
       }
       action={
@@ -28,8 +28,10 @@ const TestimonialsSection: React.FC = () => (
       }
     />
 
-    <Reveal className="mt-12">
-      <TestimonialCarousel testimonials={testimonials} />
+    {/* The carousel bleeds past the container on purpose — the arc needs the
+        full width to read as a curve rather than as a row of crooked cards. */}
+    <Reveal className="mt-4">
+      <ArcCarousel testimonials={testimonials} />
     </Reveal>
   </Section>
 );

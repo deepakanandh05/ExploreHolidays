@@ -5,7 +5,7 @@ import Section from '../components/ui/Section';
 import SectionHeading from '../components/ui/SectionHeading';
 import Rating from '../components/ui/Rating';
 import Reveal from '../components/ui/Reveal';
-import TestimonialCarousel from '../components/carousel/TestimonialCarousel';
+import ArcCarousel from '../components/carousel/ArcCarousel';
 import StatsBand from '../components/sections/StatsBand';
 import CtaBand from '../components/sections/CtaBand';
 import {
@@ -94,8 +94,8 @@ const ReviewsPage: React.FC = () => (
         eyebrow="In their words"
         title="Every review, unedited"
       />
-      <Reveal className="mt-12">
-        <TestimonialCarousel testimonials={testimonials} />
+      <Reveal className="mt-4">
+        <ArcCarousel testimonials={testimonials} />
       </Reveal>
     </Section>
 

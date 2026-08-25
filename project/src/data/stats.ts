@@ -2,12 +2,12 @@ import type { Faq, Stat } from '../types';
 
 /**
  * Every figure here is derived from what the company actually told us —
- * destinations covered, states, branches, year founded. Nothing invented.
+ * destinations covered, states, office hours, year founded. Nothing invented.
  */
 export const stats: Stat[] = [
   { value: 21, suffix: '+', label: 'Destinations covered' },
   { value: 3, suffix: '', label: 'States across South India' },
-  { value: 2, suffix: '', label: 'Branch offices' },
+  { value: 24, suffix: '/7', label: 'Office hours' },
   { value: 2018, suffix: '', label: 'Operating since' },
 ];
 
@@ -43,14 +43,14 @@ export const milestones = [
     body: 'Coorg, Chikkamagalur and Dandeli joined the routes, alongside our own transport arrangements.',
   },
   {
-    year: '2024',
-    title: 'Second branch',
-    body: 'Opened at Vriddhachalam to cover the Cuddalore and Pennadam side.',
-  },
-  {
     year: '2025',
     title: 'Goa desk',
     body: 'Launched a dedicated Goa operation with its own promotional 3D/2N package.',
+  },
+  {
+    year: '2026',
+    title: 'Greentree Holidays',
+    body: 'Rebranded as Greentree Holidays, running everything from the office at Sendurai, Ariyalur.',
   },
 ];
 

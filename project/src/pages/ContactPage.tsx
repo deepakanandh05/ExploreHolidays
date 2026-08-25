@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   MapPin,
   Phone,
-  Mail,
+  Instagram,
   Clock,
   MessageCircle,
   Check,
@@ -12,7 +12,7 @@ import {
 import PageHero from '../components/sections/PageHero';
 import Section from '../components/ui/Section';
 import Reveal from '../components/ui/Reveal';
-import { mapEmbed, site, whatsappLink } from '../data/site';
+import { mapEmbed, mapLink, site, whatsappLink } from '../data/site';
 import Decor from '../components/ui/Decor';
 
 interface FormState {
@@ -89,11 +89,13 @@ const ContactPage: React.FC = () => {
       cta: 'Start a chat',
     },
     {
-      icon: Mail,
-      title: 'Email',
-      lines: [site.email],
-      href: `mailto:${site.email}`,
-      cta: 'Write to us',
+      icon: Instagram,
+      title: 'Instagram',
+      lines: ['@greentree_holidays'],
+      href:
+        site.socials.find((s) => s.label === 'Instagram')?.href ??
+        'https://www.instagram.com/greentree_holidays',
+      cta: 'See recent trips',
     },
   ];
 
@@ -102,7 +104,7 @@ const ContactPage: React.FC = () => {
       <PageHero
         eyebrow="Get in touch"
         title="Talk to someone who has been there"
-        lead="No call centre and no chatbot. You get a coordinator who knows the routes, and they stay with your trip from first email to the drive back to the airport."
+        lead="No call centre and no chatbot. You get a coordinator who knows the routes, and they stay with your trip from the first message to the drive back to the airport."
         image="https://images.pexels.com/photos/12299536/pexels-photo-12299536.jpeg?auto=compress&cs=tinysrgb&w=1920&h=760&fit=crop"
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
       />
@@ -284,34 +286,29 @@ const ContactPage: React.FC = () => {
           {/* Details */}
           <div className="lg:col-span-5">
             <div className="rounded-md border border-stone bg-white p-7 sm:p-9">
-              <h3 className="font-display text-xl text-ink">Our branches</h3>
+              <h3 className="font-display text-xl text-ink">Our office</h3>
 
               <div className="mt-6 space-y-7">
-                {site.branches.map((branch) => (
-                  <div key={branch.name} className="flex gap-4">
-                    <MapPin
-                      size={17}
-                      className="mt-0.5 shrink-0 text-terracotta"
-                    />
-                    <div>
-                      <p className="text-[11px] uppercase tracking-eyebrow text-slate/60">
-                        {branch.name}
-                      </p>
-                      <p className="mt-1.5 text-[14px] leading-relaxed text-slate">
-                        {branch.lines.map((line) => (
-                          <React.Fragment key={line}>
-                            {line}
-                            <br />
-                          </React.Fragment>
-                        ))}
-                      </p>
-                      <p className="mt-2 flex items-center gap-1.5 text-[12px] text-slate/70">
-                        <Clock size={12} className="text-terracotta" />
-                        {branch.hours}
-                      </p>
-                    </div>
+                <div className="flex gap-4">
+                  <MapPin size={17} className="mt-0.5 shrink-0 text-terracotta" />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-eyebrow text-slate/60">
+                      {site.office.name}
+                    </p>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-slate">
+                      {site.office.lines.map((line) => (
+                        <React.Fragment key={line}>
+                          {line}
+                          <br />
+                        </React.Fragment>
+                      ))}
+                    </p>
+                    <p className="mt-2 flex items-center gap-1.5 text-[12px] text-slate/70">
+                      <Clock size={12} className="text-terracotta" />
+                      {site.office.hours}
+                    </p>
                   </div>
-                ))}
+                </div>
 
                 <div className="flex gap-4 border-t border-stone pt-6">
                   <Phone size={17} className="mt-0.5 shrink-0 text-terracotta" />
@@ -340,13 +337,22 @@ const ContactPage: React.FC = () => {
 
               <div className="mt-8 overflow-hidden rounded-sm border border-stone">
                 <iframe
-                  title={`${site.name} — Ariyalur branch`}
+                  title={`${site.name} — ${site.office.name} office`}
                   src={mapEmbed}
                   loading="lazy"
                   className="h-56 w-full"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>
+              <a
+                href={mapLink}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-forest transition-colors hover:text-terracotta"
+              >
+                Get directions on Google Maps
+                <ArrowRight size={14} />
+              </a>
             </div>
 
             <div className="mt-6 border border-stone bg-forest p-7 text-white sm:p-9">
@@ -359,7 +365,7 @@ const ContactPage: React.FC = () => {
               <p className="mt-4 text-[14px] leading-relaxed text-white/65">
                 If you write in outside office hours we will pick it up the next
                 morning. Urgent, mid-trip issues go straight to the coordinator
-                on your itinerary — call rather than email.
+                on your itinerary — call or WhatsApp rather than leaving a form.
               </p>
             </div>
           </div>

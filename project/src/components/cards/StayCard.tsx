@@ -23,7 +23,7 @@ const StayCard: React.FC<{ stay: Stay }> = ({ stay }) => (
       >
         <div className="scrim-soft pointer-events-none absolute inset-0" />
 
-        <span className="absolute bottom-3 left-3 z-10 rounded-full bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-eyebrow text-ink">
+        <span className="absolute bottom-3 left-3 z-10 rounded-full bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-eyebrow text-white">
           {stay.category}
         </span>
       </CardImage>

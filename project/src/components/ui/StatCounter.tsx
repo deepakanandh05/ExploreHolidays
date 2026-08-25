@@ -37,9 +37,11 @@ const StatCounter: React.FC<StatCounterProps> = ({
 
   return (
     <div ref={ref} className="text-center md:text-left">
-      {/* Solid gold rather than the clipped gradient: background-clip makes the
-          glyphs transparent, so an extrusion shadow would show straight through. */}
-      <p className="text-3d-gold font-display text-4xl font-extrabold leading-none text-brand sm:text-5xl">
+      {/* Solid leaf rather than the clipped gradient: background-clip makes the
+          glyphs transparent, so an extrusion shadow would show straight
+          through. Leaf, not brand — brand green on the ink band is two dark
+          greens on top of each other and the numerals vanish. */}
+      <p className="text-3d-brand font-display text-4xl font-extrabold leading-none text-leaf sm:text-5xl">
         {display}
         <span className="text-3xl sm:text-4xl">{suffix}</span>
       </p>
