@@ -14,11 +14,23 @@
  * under a scrim — a sharper clip at this size would not.
  */
 export const hero = {
-  eyebrow: 'Kerala · Western Ghats',
-  /** Rendered as a pull-quote, so keep it short and write it to be *said*. */
-  quote: 'The hills are quieter\nbefore seven',
-  subtext:
-    'Three days in Munnar from ₹3,239 a head — sunrise at Top Station and nothing you have to rush for.',
+  /**
+   * Typed out in sequence by `TypedHeadline`, looping.
+   *
+   * Keep them the same shape: two lines split with \n, roughly equal length.
+   * The block reserves the height of the tallest, so a stray long one leaves
+   * visible dead space above the buttons on every other line of the loop.
+   *
+   * All three are built off the brand itself rather than off a package. The
+   * first is the strapline from the logo, so the headline and the mark say the
+   * same thing; the other two carry the green through into the writing. The
+   * loop should feel like one voice, not three unrelated slogans.
+   */
+  headlines: [
+    'Explore. Relax.\nReconnect.',
+    'Go where the map\nturns green.',
+    'Under the green,\nnobody hurries.',
+  ],
   ctaLabel: 'See the Munnar journey',
   ctaTo: '/packages/munnar-getaway',
   image: '/hero.gif',

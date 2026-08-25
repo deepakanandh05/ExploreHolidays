@@ -118,6 +118,11 @@ export default {
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
         },
+        /* Steps, not a fade — a cursor blinks on and off. */
+        caret: {
+          '0%, 49%': { opacity: '1' },
+          '50%, 100%': { opacity: '0' },
+        },
       },
       animation: {
         fadeUp: 'fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
@@ -126,6 +131,7 @@ export default {
         float: 'float 6s ease-in-out infinite',
         blob: 'blob 18s ease-in-out infinite',
         shimmer: 'shimmer 2.4s linear infinite',
+        caret: 'caret 1.05s steps(1) infinite',
       },
     },
   },

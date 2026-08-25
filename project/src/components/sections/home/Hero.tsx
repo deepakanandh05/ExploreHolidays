@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { hero } from '../../../data/hero';
 import SmartImage from '../../ui/SmartImage';
 import Container from '../../ui/Container';
+import TypedHeadline from '../../ui/TypedHeadline';
 import { useEnquiry } from '../../../context/EnquiryContext';
 
 /**
@@ -38,19 +39,15 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-2xl"
           >
-            <p className="mb-5 text-[11px] font-bold uppercase tracking-eyebrow text-leaf">
-              {hero.eyebrow}
-            </p>
+            <TypedHeadline
+              lines={hero.headlines}
+              className="text-3d-light font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.008em] text-white sm:text-6xl lg:text-[4.25rem]"
+            />
 
-            <h1 className="text-3d-light whitespace-pre-line font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.008em] text-white sm:text-6xl lg:text-[4.25rem]">
-              {hero.quote}
-            </h1>
-
-            <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-white/80 sm:text-base">
-              {hero.subtext}
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            {/* No standing paragraph here on purpose. The headline rewrites
+                itself every few seconds, and a block of copy underneath was
+                competing with it for the same glance. */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => open()}
